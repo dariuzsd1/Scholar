@@ -1,1 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chicxulub Impact: End of the Dinosaurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a231b; /* Deep earthy green */
+            color: #d8decf; /* Bone/fossil white */
+            font-family: 'Lora', serif;
+            background-image: radial-gradient(circle at top right, #2a3825 0%, #1a231b 100%);
+        }
+        .dino-header {
+            font-family: 'Russo One', sans-serif;
+            color: #e5b05c; /* Amber/Fossil brown */
+            text-transform: uppercase;
+        }
+        .brief-paper {
+            background-color: #242c22;
+            border-left: 4px solid #8e6c38;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .doi-link {
+            color: #79ae6b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .doi-link:hover {
+            color: #e5b05c;
+            text-decoration: underline;
+        }
+
+        /* Ambient footprint styling */
+        .footprint {
+            opacity: 0.1;
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- Dynamic Background Animations --- */
+        
+        /* The Asteroid */
+        .asteroid {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            /* The fiery tail */
+            box-shadow: 10px -10px 20px 10px #ff5722, 15px -15px 30px 15px #ffeb3b; 
+            animation: fall-and-explode 14s infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall-and-explode {
+            0% { top: -10vh; left: 110vw; transform: scale(1); opacity: 1; }
+            70% { top: 60vh; left: 20vw; transform: scale(1); opacity: 1; box-shadow: 10px -10px 20px 10px #ff5722, 15px -15px 30px 15px #ffeb3b; background: #fff; }
+            71% { top: 60vh; left: 20vw; transform: scale(12); opacity: 0; 
+                  box-shadow: 0 0 100px 50px #ffeb3b, 0 0 150px 80px #ff5722, 0 0 300px 150px rgba(255, 255, 255, 0.8); background: transparent; }
+            100% { top: 60vh; left: 20vw; transform: scale(20); opacity: 0; }
+        }
+
+        /* Global flash when asteroid impacts */
+        .explosion-flash {
+            position: fixed;
+            inset: 0;
+            background: transparent;
+            pointer-events: none;
+            z-index: 8; /* Below content, above background */
+            animation: flash 14s infinite;
+        }
+
+        @keyframes flash {
+            0%, 69% { background: transparent; }
+            70% { background: rgba(255, 120, 0, 0.25); }
+            72% { background: rgba(255, 200, 100, 0.05); }
+            75%, 100% { background: transparent; }
+        }
+
+        /* Silhouette moving dinosaurs */
+        .dino-moving {
+            position: fixed;
+            pointer-events: none;
+            filter: brightness(0) invert(0.6) opacity(0.08); /* Ghostly silhouette effect */
+            z-index: 2;
+        }
+
+        .dino-1 {
+            bottom: 5vh;
+            font-size: 9rem;
+            animation: walk-right 30s linear infinite;
+        }
+
+        .dino-2 {
+            bottom: 25vh;
+            font-size: 6rem;
+            /* Flip to walk left */
+            animation: walk-left 40s linear infinite 5s;
+        }
+
+        .dino-3 {
+            bottom: 12vh;
+            font-size: 5rem;
+            animation: walk-right 22s linear infinite 12s;
+        }
+
+        .ptero-1 {
+            top: 20vh;
+            font-size: 4rem;
+            animation: fly-right 18s linear infinite 2s;
+        }
+        
+        .ptero-2 {
+            top: 10vh;
+            font-size: 3rem;
+            animation: fly-left 25s linear infinite 10s;
+        }
+
+        @keyframes walk-right {
+            0% { left: -20vw; transform: scaleX(-1); }
+            100% { left: 120vw; transform: scaleX(-1); }
+        }
+        @keyframes walk-left {
+            0% { right: -20vw; transform: scaleX(1); }
+            100% { right: 120vw; transform: scaleX(1); }
+        }
+        @keyframes fly-right {
+            0% { left: -20vw; top: 20vh; transform: scaleX(-1); }
+            50% { top: 30vh; }
+            100% { left: 120vw; top: 15vh; transform: scaleX(-1); }
+        }
+        @keyframes fly-left {
+            0% { right: -20vw; top: 10vh; transform: scaleX(1); }
+            30% { top: 5vh; }
+            70% { top: 25vh; }
+            100% { right: 120vw; top: 10vh; transform: scaleX(1); }
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12 relative overflow-x-hidden min-h-screen">
+
+    <!-- Scenic Background FX -->
+    <div class="explosion-flash"></div>
+    <div class="asteroid"></div>
+    
+    <!-- Moving Dinosaur Silhouettes using heavily filtered emojis -->
+    <div class="dino-moving dino-1">🦖</div>
+    <div class="dino-moving dino-2">🦕</div>
+    <div class="dino-moving dino-3">🦖</div>
+    <div class="dino-moving ptero-1">🦅</div>
+    <div class="dino-moving ptero-2">🦅</div>
+
+    <!-- Subtle dinosaur footprint decorations -->
+    <svg class="footprint" style="top: 10%; left: -5%; transform: rotate(30deg);" width="200" height="200" viewBox="0 0 100 100"><path fill="currentColor" d="M30,70 Q40,90 50,70 Q60,90 70,70 Q80,50 50,55 Q20,50 30,70 Z M25,45 Q20,25 35,35 Z M50,40 Q50,15 50,35 Z M75,45 Q80,25 65,35 Z"/></svg>
+    <svg class="footprint" style="top: 50%; right: -5%; transform: rotate(-45deg);" width="250" height="250" viewBox="0 0 100 100"><path fill="currentColor" d="M30,70 Q40,90 50,70 Q60,90 70,70 Q80,50 50,55 Q20,50 30,70 Z M25,45 Q20,25 35,35 Z M50,40 Q50,15 50,35 Z M75,45 Q80,25 65,35 Z"/></svg>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto relative z-10 pt-8">
+        
+        <header class="text-center mb-16 border-b border-[#3b4737] pb-8 bg-[#1a231b]/80 backdrop-blur-sm rounded-lg p-6">
+            <h1 class="text-4xl md:text-6xl dino-header mb-4 tracking-wider">The Chicxulub Impact</h1>
+            <p class="text-xl italic text-gray-400">Research Brief: Why the Dinosaurs Could Not Survive</p>
+        </header>
+
+        <main class="space-y-10 text-lg leading-relaxed bg-[#1a231b]/80 backdrop-blur-sm rounded-xl p-6 md:p-8">
+            <section>
+                <h2 class="text-2xl dino-header mb-4 border-b border-[#3b4737] inline-block pb-1">Introduction</h2>
+                <p>
+                    Approximately 66 million years ago, at the Cretaceous-Paleogene (K-Pg) boundary, an asteroid measuring an estimated 10 to 15 kilometers in diameter struck the Earth near what is now the Yucatán Peninsula in Mexico. The Chicxulub impact fundamentally altered the planet's trajectory, triggering a mass extinction event that eradicated approximately 75% of all species on Earth, including all non-avian dinosaurs. This catastrophic event provides a stark paradigm of planetary vulnerability to extraterrestrial bodies.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl dino-header mb-4 border-b border-[#3b4737] inline-block pb-1">The Kinetic Catastrophe and Thermal Pulse</h2>
+                <p>
+                    The immediate effects of the Chicxulub impact were devastating. The kinetic energy released was billions of times more powerful than the atomic bomb dropped on Hiroshima. It triggered mega-tsunamis, massive earthquakes, and the ejection of superheated rock and debris into the upper atmosphere. As this material re-entered the atmosphere, it generated intensely concentrated infrared radiation, essentially acting as a global thermal pulse that ignited extensive wildfires across continents.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl dino-header mb-4 border-b border-[#3b4737] inline-block pb-1">Impact Winter and Ecosystem Collapse</h2>
+                <p>
+                    While the initial thermal pulse caused staggering mortality, it was the long-term climatological shift that condemned the dinosaurs to extinction. The impact hit a region rich in sulfate aerosols and carbonate rocks. Billions of tons of sulfur, dust, and soot from wildfires were ejected into the stratosphere, blocking out the sun and causing a drastic drop in global temperatures—a phenomenon known as an "impact winter."
+                </p>
+                <br>
+                <p>
+                    The reduction in solar irradiance effectively halted photosynthesis in both marine and terrestrial ecosystems. Consequently, primary producers (plants and phytoplankton) died off en masse. This triggered a cascading collapse of the global food web. Large, high-metabolism herbivores—such as the massive ceratopsians and hadrosaurs—quickly depleted their food sources and starved. The apex predators, like the <em>Tyrannosaurus rex</em>, completely lost their prey base and swiftly followed to extinction. Only species with low metabolic requirements, small body sizes, and detritivorous diets (such as mammals, crocodilians, and some avian dinosaurs) managed to survive the multi-year darkness and cold.
+                </p>
+            </section>
+
+            <section class="mt-16 bg-[#1f281e] p-8 md:p-12 rounded-xl shadow-2xl border border-[#3b4737] relative z-20">
+                <h2 class="text-2xl dino-header mb-6">Scientific Citations</h2>
+                <p class="text-sm italic mb-6 text-gray-400">The following highly-cited papers provide the bedrock for our understanding of the K-Pg extinction event.</p>
+                
+                <ul class="space-y-6">
+                    <li class="brief-paper p-5 rounded hover:bg-[#2c362a] transition-colors relative z-30">
+                        <h3 class="font-bold text-white text-lg">Extraterrestrial Cause for the Cretaceous-Tertiary Extinction</h3>
+                        <p class="text-sm text-gray-400 mt-1 mb-2">Alvarez, L. W., Alvarez, W., Asaro, F., & Michel, H. V. (1980) • <em>Science</em></p>
+                        <a href="https://doi.org/10.1126/science.208.4448.1095" target="_blank" class="text-sm doi-link break-all relative z-40 block">DOI: 10.1126/science.208.4448.1095</a>
+                    </li>
+                    
+                    <li class="brief-paper p-5 rounded hover:bg-[#2c362a] transition-colors relative z-30">
+                        <h3 class="font-bold text-white text-lg">The Chicxulub Asteroid Impact and Mass Extinction at the Cretaceous-Paleogene Boundary</h3>
+                        <p class="text-sm text-gray-400 mt-1 mb-2">Schulte, P., et al. (2010) • <em>Science</em></p>
+                        <a href="https://doi.org/10.1126/science.1177265" target="_blank" class="text-sm doi-link break-all relative z-40 block">DOI: 10.1126/science.1177265</a>
+                    </li>
+                    
+                    <li class="brief-paper p-5 rounded hover:bg-[#2c362a] transition-colors relative z-30">
+                        <h3 class="font-bold text-white text-lg">Chicxulub Crater: A possible Cretaceous/Tertiary boundary impact crater on the Yucatán Peninsula</h3>
+                        <p class="text-sm text-gray-400 mt-1 mb-2">Hildebrand, A. R., et al. (1991) • <em>Geology</em></p>
+                        <a href="https://doi.org/10.1130/0091-7613(1991)019<0867:CCAPCT>2.3.CO;2" target="_blank" class="text-sm doi-link break-all relative z-40 block">DOI: 10.1130/0091-7613(1991)019&lt;0867:CCAPCT&gt;2.3.CO;2</a>
+                    </li>
+
+                    <li class="brief-paper p-5 rounded hover:bg-[#2c362a] transition-colors relative z-30">
+                        <h3 class="font-bold text-white text-lg">The Extinction of the Dinosaurs</h3>
+                        <p class="text-sm text-gray-400 mt-1 mb-2">Brusatte, S. L., et al. (2015) • <em>Biological Reviews</em></p>
+                        <a href="https://doi.org/10.1111/brv.12128" target="_blank" class="text-sm doi-link break-all relative z-40 block">DOI: 10.1111/brv.12128</a>
+                    </li>
+                    
+                    <li class="brief-paper p-5 rounded hover:bg-[#2c362a] transition-colors relative z-30">
+                        <h3 class="font-bold text-white text-lg">Time Scales of Critical Events Around the Cretaceous-Paleogene Boundary</h3>
+                        <p class="text-sm text-gray-400 mt-1 mb-2">Renne, P. R., et al. (2013) • <em>Science</em></p>
+                        <a href="https://doi.org/10.1126/science.1230492" target="_blank" class="text-sm doi-link break-all relative z-40 block">DOI: 10.1126/science.1230492</a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="mt-8 border-t border-[#3b4737] pt-8 text-center text-sm text-gray-500 pb-12 relative z-20">
+            Generated via Autonomous Research Pipeline • For deployment to GitHub Pages.
+        </footer>
+    </div>
+</body>
+</html>
 
